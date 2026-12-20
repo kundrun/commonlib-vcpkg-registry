@@ -3,6 +3,10 @@
     "commonlib-shared": {
       "baseline": "2026-11-16",
       "port-version": 0
+    },
+    "commonlibsse-ng": {
+      "baseline": "21.1.0",
+      "port-version": 0
     }
   }
 }
