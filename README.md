@@ -26,6 +26,7 @@ Add (or update) a `vcpkg-configuration.json` file at the project root, next to `
       "repository": "https://github.com/kundrun/commonlib-vcpkg-registry",
       "baseline": "<latest-commit-sha-of-this-registry>",
       "packages": [
+        "commonlib-shared"
       ]
     }
   ]
