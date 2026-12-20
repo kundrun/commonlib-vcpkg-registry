@@ -1,0 +1,16 @@
+[*]
+charset = utf-8
+end_of_line = lf
+max_line_length = 128
+tab_width = 4
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[{*.json,*.xml,*.yml,*.yaml}]
+tab_width = 2
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
