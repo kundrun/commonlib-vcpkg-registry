@@ -1,0 +1,49 @@
+name: Update VCPKG Version Info
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'ports/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{github.workflow}}-${{github.head_ref || github.ref}}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-version-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Initialize VCPKG
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vcpkg.git /tmp/vcpkg
+          /tmp/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+
+      - name: Recalculate version info
+        run: |
+          /tmp/vcpkg/vcpkg \
+            --x-builtin-ports-root=./ports \
+            --x-builtin-registry-versions-dir=./versions \
+            x-add-version --all --verbose
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add versions/
+          if ! git diff --staged --quiet; then
+            git commit -m "bot: Recalculate version info [skip ci]"
+            git push
+          else
+            echo "No changes required."
+          fi
