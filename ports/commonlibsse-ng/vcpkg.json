@@ -27,7 +27,15 @@
       "host": true
     }
   ],
+  "default-features": [
+    "ae",
+    "se",
+    "vr"
+  ],
   "features": {
+    "ae": {
+      "description": "Enable Skyrim AE support."
+    },
     "ini": {
       "description": "Enable REX::INI settings support.",
       "dependencies": [
@@ -61,6 +69,9 @@
         }
       ]
     },
+    "se": {
+      "description": "Enable Skyrim SE support."
+    },
     "toml": {
       "description": "Enable REX::TOML settings support.",
       "dependencies": [
@@ -71,6 +82,9 @@
           ]
         }
       ]
+    },
+    "vr": {
+      "description": "Enable Skyrim VR support."
     },
     "xbyak": {
       "description": "Enable Xbyak trampoline support.",
